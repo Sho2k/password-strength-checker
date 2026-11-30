@@ -1,2 +1,63 @@
-# Password Strength Checker
-Python command-line tool that rates password strength on a 0-100 scale, estimates entropy in bits, and gives clear tips to improve weak passwords. It checks length and character variety, detects common passwords and leet tricks like P@ssw0rd, and flags sequences and repeated characters. Input is hidden and never stored. Includes unit tests.
+# 🔐 Password Strength Checker
+
+A command-line tool in Python that rates how strong a password is, estimates its entropy, and gives tips to improve it.
+
+> **Privacy:** the password is typed with hidden input (`getpass`), and is never printed, saved, logged, or sent anywhere.
+
+## Features
+- Score from 0 to 100 with a rating (Very Weak → Very Strong)
+- Entropy estimate in bits
+- Checks length and character variety (lowercase, uppercase, numbers, symbols)
+- Detects common passwords, including "leet" tricks like `P@ssw0rd`
+- Detects sequences (`abcd`, `1234`, `qwer`) and repeated characters (`aaa`)
+- Gives specific suggestions to improve
+
+## Run it
+```bash
+python password_checker.py
+```
+
+Example:
+```
+=== Password Strength Checker ===
+Enter a password to test:
+
+Score   : 45/100
+Rating  : Weak
+Entropy : ~59.5 bits
+Tips:
+  - Longer is stronger: aim for 12+ characters.
+  - Add symbols.
+```
+
+## Run the tests
+```bash
+pip install -r requirements.txt
+pytest
+```
+
+## How it works
+| Check | Effect |
+|-------|--------|
+| Length (8 / 12 / 16+) | Up to +40 points |
+| Each character type used | +10 points each |
+| Entropy ≥ 80 bits | +20 bonus |
+| Common password (or leet variant) | Score capped at 10 |
+| Sequence / repeats / low variety | Penalties |
+
+Entropy is estimated as `length × log2(character pool size)`. It's a rough guide, not a guarantee, because real attackers also use word lists and patterns.
+
+## What I learned
+- Regex for pattern detection
+- Secure input handling with `getpass`
+- Writing unit tests with pytest
+- Why length matters more than complexity
+
+## Ideas to extend
+- Check against a larger breached-password list
+- Passphrase (multi-word) suggestions
+- Simple GUI with Tkinter
+- Generate a strong password when the check fails
+
+## License
+MIT

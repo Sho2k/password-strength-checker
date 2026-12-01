@@ -1,5 +1,7 @@
 # Password Strength Checker
 
+![Tests](https://github.com/Sho2k/password-strength-checker/actions/workflows/tests.yml/badge.svg)
+
 A command-line tool in Python that rates how strong a password is, estimates its entropy, and gives tips to improve it.
 
 > **Privacy:** the password is typed with hidden input (`getpass`), and is never printed, saved, logged, or sent anywhere.

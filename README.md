@@ -1,4 +1,4 @@
-# 🔐 Password Strength Checker
+# Password Strength Checker
 
 A command-line tool in Python that rates how strong a password is, estimates its entropy, and gives tips to improve it.
 
@@ -77,5 +77,4 @@ Entropy is estimated as `length × log2(character pool size)`. It's a rough guid
 - Check against a larger breached-password list
 - Simple GUI with Tkinter
 
-## License
-MIT
+

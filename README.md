@@ -39,6 +39,17 @@ python password_generator.py --no-symbols     # letters and digits only
 python password_generator.py --check          # show strength rating too
 ```
 
+## Passphrase Generator
+Random multi-word passphrases are long, easy to remember, and strong:
+```bash
+python passphrase_generator.py                    # 5 words, e.g. biscuit-walnut-prairie-ginger-needle
+python passphrase_generator.py -w 6 --number      # 6 words plus a number
+python passphrase_generator.py --capitalize -s " "
+```
+The checker also suggests a passphrase automatically when a password scores below 50.
+
+**How strong is it?** Each random word adds `log2(word list size)` bits of entropy. The included list has 256 words (8 bits per word), so 5 words is about 40 bits. For real-world use, replace `wordlist.txt` with a larger list (for example the EFF long word list, 7,776 words, about 12.9 bits per word).
+
 ## Run the tests
 ```bash
 pip install -r requirements.txt
@@ -64,7 +75,6 @@ Entropy is estimated as `length × log2(character pool size)`. It's a rough guid
 
 ## Ideas to extend
 - Check against a larger breached-password list
-- Passphrase (multi-word) suggestions
 - Simple GUI with Tkinter
 
 ## License

@@ -142,6 +142,13 @@ def main() -> None:
     for tip in result["feedback"]:
         print(f"  - {tip}")
 
+    # Suggest an easy-to-remember passphrase when the password is weak
+    if result["score"] < 50:
+        from passphrase_generator import generate_passphrase
+
+        print("\nTry a passphrase instead (long, random and easy to remember):")
+        print(f"  {generate_passphrase(5)}")
+
 
 if __name__ == "__main__":
     main()

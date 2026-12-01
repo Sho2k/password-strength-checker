@@ -1,4 +1,4 @@
-#  Password Strength Checker
+# 🔐 Password Strength Checker
 
 A command-line tool in Python that rates how strong a password is, estimates its entropy, and gives tips to improve it.
 
@@ -30,6 +30,15 @@ Tips:
   - Add symbols.
 ```
 
+## Password Generator
+Generate strong random passwords with Python's `secrets` module:
+```bash
+python password_generator.py                  # one 16-character password
+python password_generator.py -l 20 -n 5       # five 20-character passwords
+python password_generator.py --no-symbols     # letters and digits only
+python password_generator.py --check          # show strength rating too
+```
+
 ## Run the tests
 ```bash
 pip install -r requirements.txt
@@ -57,6 +66,6 @@ Entropy is estimated as `length × log2(character pool size)`. It's a rough guid
 - Check against a larger breached-password list
 - Passphrase (multi-word) suggestions
 - Simple GUI with Tkinter
-- Generate a strong password when the check fails
 
-
+## License
+MIT

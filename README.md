@@ -1,6 +1,4 @@
-# Password Strength Checker
-
-![Tests](https://github.com/Sho2k/password-strength-checker/actions/workflows/tests.yml/badge.svg)
+# 🔐 Password Strength Checker
 
 A command-line tool in Python that rates how strong a password is, estimates its entropy, and gives tips to improve it.
 
@@ -52,6 +50,13 @@ The checker also suggests a passphrase automatically when a password scores belo
 
 **How strong is it?** Each random word adds `log2(word list size)` bits of entropy. The included list has 256 words (8 bits per word), so 5 words is about 40 bits. For real-world use, replace `wordlist.txt` with a larger list (for example the EFF long word list, 7,776 words, about 12.9 bits per word).
 
+## Desktop App (GUI)
+A Tkinter window with a live strength bar, show/hide toggle, tips, entropy, generators and a copy button:
+```bash
+python password_gui.py
+```
+Tkinter comes with Python on Windows and macOS. On Linux, install it with `sudo apt install python3-tk`.
+
 ## Run the tests
 ```bash
 pip install -r requirements.txt
@@ -77,6 +82,7 @@ Entropy is estimated as `length × log2(character pool size)`. It's a rough guid
 
 ## Ideas to extend
 - Check against a larger breached-password list
-- Simple GUI with Tkinter
+- Clear the clipboard automatically after a few seconds
 
-
+## License
+MIT
